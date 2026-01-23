@@ -34,7 +34,7 @@ public class AlunoController {
         ModelAndView modelAndView = new ModelAndView();
         if (bindingResult.hasErrors()) {
             modelAndView.setViewName("Aluno/formAluno");
-            modelAndView.addObject("aluno");
+            modelAndView.addObject("aluno", aluno);
         } else {
             modelAndView.setViewName("redirect:/alunos-adicionados");
             serviceAluno.save(aluno);

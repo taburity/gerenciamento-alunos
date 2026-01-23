@@ -91,5 +91,5 @@ public class AlunoServiceTest {
             this.serviceAluno.save(aluno);
         });
     }
-    
+
 }
