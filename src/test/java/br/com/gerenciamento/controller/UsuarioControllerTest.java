@@ -86,5 +86,4 @@ public class UsuarioControllerTest {
                         .param("senha", "errada"))
                 .andExpect(status().isBadRequest());
     }
-
 }
