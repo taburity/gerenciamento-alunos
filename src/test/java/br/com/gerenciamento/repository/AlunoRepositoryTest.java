@@ -84,6 +84,5 @@ public class AlunoRepositoryTest {
         Assert.assertFalse(resultado.isEmpty());
         Assert.assertEquals("Fernanda Silva", resultado.get(0).getNome());
     }
-
 }
 
