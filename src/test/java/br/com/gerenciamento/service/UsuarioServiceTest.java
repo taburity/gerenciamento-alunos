@@ -75,5 +75,4 @@ public class UsuarioServiceTest {
         Usuario usuario = serviceUsuario.loginUser("naoExiste", "senhaErrada");
         Assert.assertNull(usuario);
     }
-
 }
