@@ -66,4 +66,5 @@ public class UsuarioRepositoryTest {
 
         Assert.assertNull(logado);
     }
+    
 }
