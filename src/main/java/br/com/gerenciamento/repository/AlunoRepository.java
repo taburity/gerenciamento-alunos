@@ -16,4 +16,5 @@ public interface AlunoRepository extends JpaRepository<Aluno, Long> {
 
     List<Aluno> findByNomeContainingIgnoreCase(String nome);
 
+    Aluno getAlunoByNome(String nome);
 }
