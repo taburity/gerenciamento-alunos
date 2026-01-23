@@ -13,8 +13,9 @@ public class ServiceAluno {
     @Autowired
     private AlunoRepository alunoRepository;
 
-    public void save(Aluno aluno) {
+    public Aluno save(Aluno aluno) {
         this.alunoRepository.save(aluno);
+        return aluno;
     }
 
     public List<Aluno> findAll() {

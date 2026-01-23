@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "usuario")
+
 public class Usuario {
 
     @Id
