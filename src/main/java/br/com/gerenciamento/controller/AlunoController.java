@@ -51,7 +51,7 @@ public class AlunoController {
     }
 
     @GetMapping("/editar/{id}")
-    public ModelAndView editar(@PathVariable("id")Long id) {
+    public ModelAndView editar(@PathVariable("id") Long id) {
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.setViewName("Aluno/editar");
         Aluno aluno = serviceAluno.getById(id);
