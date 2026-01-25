@@ -44,4 +44,22 @@ public class AlunoServiceTest {
         Assert.assertThrows(ConstraintViolationException.class, () -> {
                 this.serviceAluno.save(aluno);});
     }
+
+    @Test
+    public void deleteById() {
+        Aluno aluno = new Aluno();
+        aluno.setId(2L);
+        aluno.setNome("Maria");
+        aluno.setTurno(Turno.NOTURNO);
+        aluno.setCurso(Curso.BIOMEDICINA);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("1234567");
+        this.serviceAluno.save(aluno);
+
+        this.serviceAluno.deleteById(2L);
+        Assert.assertThrows(java.util.NoSuchElementException.class, () -> {
+            this.serviceAluno.getById(2L);
+        });
+
+    }
 }
