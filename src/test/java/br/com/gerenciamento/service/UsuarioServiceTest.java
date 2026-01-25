@@ -44,4 +44,29 @@ public class UsuarioServiceTest {
             this.serviceUsuario.salvarUsuario(usuario2);
         });
     }
+
+    @Test
+    public void loginComSucesso() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("teste@gmail.com");
+        usuario.setUser("usuario");
+        usuario.setSenha("senha1234");
+        this.serviceUsuario.salvarUsuario(usuario);
+
+        String senhaCriptografada = br.com.gerenciamento.util.Util.md5("senha1234");
+        Usuario logado = this.serviceUsuario.loginUser("usuario", senhaCriptografada);
+        Assert.assertNotNull(logado);
+    }
+
+    @Test
+    public void verificarSenha() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setSenha("senha1234");
+        usuario.setEmail("usuario1@gmail.com");
+        usuario.setUser("usuarioCriptografado");
+
+        this.serviceUsuario.salvarUsuario(usuario);
+
+        Assert.assertNotEquals("senha1234", usuario.getSenha());
+    }
 }
