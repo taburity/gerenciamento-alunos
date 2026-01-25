@@ -25,4 +25,23 @@ public class UsuarioServiceTest {
         this.serviceUsuario.salvarUsuario(usuario);
         Assert.assertNotNull(usuario.getId());
     }
+
+    @Test
+    public void salvarEmailDuplicado() throws Exception {
+        Usuario usuario1 = new Usuario();
+        usuario1.setEmail("emailduplicado@gmail.com");
+        usuario1.setUser("usuario1");
+        usuario1.setSenha("123456");
+        this.serviceUsuario.salvarUsuario(usuario1);
+
+        Usuario usuario2 = new Usuario();
+        usuario2.setEmail("emailduplicado@gmail.com");
+        usuario2.setUser("usuario2");
+        usuario2.setSenha("123456");
+        this.serviceUsuario.salvarUsuario(usuario2);
+
+        Assert.assertThrows(br.com.gerenciamento.exception.EmailExistsException.class, ()->{
+            this.serviceUsuario.salvarUsuario(usuario2);
+        });
+    }
 }
