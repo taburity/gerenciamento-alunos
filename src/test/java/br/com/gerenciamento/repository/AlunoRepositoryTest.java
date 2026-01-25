@@ -51,4 +51,34 @@ public class AlunoRepositoryTest {
         Assert.assertFalse(alunosInativos.isEmpty());
         Assert.assertEquals(Status.INATIVO, alunosInativos.get(0).getStatus());
     }
+
+    @Test
+    public void findByNomeContainingIgnoreCase(){
+        Aluno aluno = new Aluno();
+        aluno.setNome("Maria Correia");
+        aluno.setMatricula("1234");
+        aluno.setStatus(Status.ATIVO);
+        aluno.setCurso(Curso.BIOMEDICINA);
+        aluno.setTurno(Turno.MATUTINO);
+        this.alunoRepository.save(aluno);
+
+        List<Aluno> resultado = this.alunoRepository.findByNomeContainingIgnoreCase("maria");
+
+        Assert.assertFalse(resultado.isEmpty());
+        Assert.assertTrue(resultado.get(0).getNome().contains("Maria Correia"));
+    }
+
+    @Test
+    public void saveAluno(){
+        Aluno aluno = new Aluno();
+        aluno.setNome("Teste");
+        aluno.setMatricula("111");
+        aluno.setStatus(Status.ATIVO);
+        aluno.setTurno(Turno.MATUTINO);
+        aluno.setCurso(Curso.BIOMEDICINA);
+
+        Aluno alunoSalvo = this.alunoRepository.save(aluno);
+
+        Assert.assertNotNull(alunoSalvo.getId());
+    }
 }
