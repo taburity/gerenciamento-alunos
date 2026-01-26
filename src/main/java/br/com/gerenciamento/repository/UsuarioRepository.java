@@ -16,4 +16,5 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     boolean getUsuariosById(Long id);
 
+    Usuario findByUser(String user);
 }
