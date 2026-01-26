@@ -49,4 +49,12 @@ public class AlunoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(model().attributeExists("alunosInativos"));
     }
+
+    @Test
+    public void pesquisarAluno() throws Exception {
+        this.mockMvc.perform(post("/pesquisar-aluno")
+                .param("nome", "Marcos"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeExists("ListaDeAlunos"));
+    }
 }
