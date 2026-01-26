@@ -10,8 +10,8 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
@@ -29,5 +29,17 @@ public class AlunoControllerTest {
         this.mockMvc.perform(get("/alunos-adicionados"))
                 .andExpect(status().isOk())
                 .andExpect(model().attributeExists("alunosList"));
+    }
+
+    @Test
+    public void inserirAluno() throws Exception {
+        this.mockMvc.perform(post("/InsertAlunos")
+                .param("nome", "José Pedro")
+                .param("turno", "NOTURNO")
+                .param("curso", "ADMINISTRACAO")
+                .param("status", "ATIVO")
+                .param("matricula", "123456"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(view().name("redirect:/alunos-adicionados"));
     }
 }
