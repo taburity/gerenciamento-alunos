@@ -30,7 +30,7 @@ public class AlunoServiceTest {
         this.serviceAluno.save(aluno);
 
         Aluno alunoRetorno = this.serviceAluno.getById(1L);
-        Assert.assertTrue(alunoRetorno.getNome().equals("Vinicius"));
+        Assert.assertEquals("Vinicius", alunoRetorno.getNome());
     }
 
     @Test
@@ -42,6 +42,33 @@ public class AlunoServiceTest {
         aluno.setStatus(Status.ATIVO);
         aluno.setMatricula("123456");
         Assert.assertThrows(ConstraintViolationException.class, () -> {
-                this.serviceAluno.save(aluno);});
+                this.serviceAluno.save(aluno);
+        });
+    }
+
+    @Test
+    public void salvarSemCurso(){
+        Aluno aluno = new Aluno();
+        aluno.setId(1L);
+        aluno.setTurno(Turno.NOTURNO);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("123456");
+        Assert.assertThrows(ConstraintViolationException.class, () -> {
+            this.serviceAluno.save(aluno);
+        });
+    }
+
+    @Test
+    public void salvarNomeCurto(){
+        Aluno aluno = new Aluno();
+        aluno.setId(1L);
+        aluno.setNome("Ana");
+        aluno.setTurno(Turno.MATUTINO);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("123456");
+
+        Assert.assertThrows(ConstraintViolationException.class, () ->{
+            this.serviceAluno.save(aluno);
+        });
     }
 }
