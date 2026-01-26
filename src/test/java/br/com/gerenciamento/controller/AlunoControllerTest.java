@@ -42,4 +42,11 @@ public class AlunoControllerTest {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(view().name("redirect:/alunos-adicionados"));
     }
+
+    @Test
+    public void paginaAlunosInativos() throws Exception {
+        this.mockMvc.perform(get("/alunos-inativos"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeExists("alunosInativos"));
+    }
 }
