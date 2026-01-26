@@ -10,6 +10,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @RunWith(SpringRunner.class)
@@ -29,5 +30,15 @@ public class UsuarioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("login/login"))
                 .andExpect(model().attributeExists("usuario"));
+    }
+
+    @Test
+    public void cadastrarUsuarioSucesso() throws Exception{
+        this.mockMvc.perform(post("/salvarUsuario")
+                .param("user", "admin")
+                .param("senha", "admin")
+                .param("email", "teste@gmail.com"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(view().name("redirect:/"));
     }
 }
