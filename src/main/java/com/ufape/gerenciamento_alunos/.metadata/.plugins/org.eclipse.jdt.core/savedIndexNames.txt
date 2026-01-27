@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+C:\Users\dougl\Documents\workspace-spring-tools-for-eclipse-5.0.1.RELEASE\gerenciamento-alunos\src\main\java\com\ufape\gerenciamento_alunos\.metadata\.plugins\org.eclipse.jdt.core
+3002205273.index
+557303816.index
+1865797976.index
