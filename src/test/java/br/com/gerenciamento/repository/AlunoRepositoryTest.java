@@ -1,8 +1,18 @@
 package br.com.gerenciamento.repository;
 
+import br.com.gerenciamento.enums.Curso;
+import br.com.gerenciamento.enums.Status;
+import br.com.gerenciamento.enums.Turno;
+import br.com.gerenciamento.model.Aluno;
+import org.junit.Assert;
+import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
+
+import java.util.List;
+import java.util.Optional;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
@@ -61,7 +71,7 @@ public class AlunoRepositoryTest {
         alunoRepository.save(aluno1);
         alunoRepository.save(aluno2);
 
-        List<Aluno> ativos = alunoRepository.findByStatus(Status.ATIVO);
+        List<Aluno> ativos = alunoRepository.findByStatusAtivo();
 
         Assert.assertFalse(ativos.isEmpty());
         Assert.assertTrue(ativos.size() >= 2);
@@ -78,7 +88,7 @@ public class AlunoRepositoryTest {
 
         alunoRepository.save(aluno);
 
-        List<Aluno> inativos = alunoRepository.findByStatus(Status.INATIVO);
+        List<Aluno> inativos = alunoRepository.findByStatusInativo();
 
         Assert.assertFalse(inativos.isEmpty());
         Assert.assertEquals(Status.INATIVO, inativos.get(0).getStatus());

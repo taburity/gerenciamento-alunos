@@ -1,8 +1,15 @@
 package br.com.gerenciamento.repository;
 
+import br.com.gerenciamento.model.Usuario;
+import org.junit.Assert;
+import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
+
+import java.util.List;
+import java.util.Optional;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
@@ -14,7 +21,7 @@ public class UsuarioRepositoryTest {
     @Test
     public void salvarUsuario() {
         Usuario usuario = new Usuario();
-        usuario.setNome("Admin");
+        usuario.setUser("Admin");
         usuario.setEmail("admin@repo.com");
         usuario.setSenha("123456");
 
@@ -26,7 +33,7 @@ public class UsuarioRepositoryTest {
     @Test
     public void buscarUsuarioPorId() {
         Usuario usuario = new Usuario();
-        usuario.setNome("Buscar");
+        usuario.setUser("Buscar");
         usuario.setEmail("buscar@repo.com");
         usuario.setSenha("123456");
 
@@ -41,27 +48,27 @@ public class UsuarioRepositoryTest {
     @Test
     public void buscarUsuarioPorEmail() {
         Usuario usuario = new Usuario();
-        usuario.setNome("Email");
+        usuario.setUser("Email");
         usuario.setEmail("email@repo.com");
         usuario.setSenha("123456");
 
         usuarioRepository.save(usuario);
 
-        Optional<Usuario> encontrado = usuarioRepository.findByEmail("email@repo.com");
+        Usuario encontrado = usuarioRepository.findByEmail("email@repo.com");
 
-        Assert.assertTrue(encontrado.isPresent());
-        Assert.assertEquals("Email", encontrado.get().getNome());
+        Assert.assertNotNull(encontrado);
+        Assert.assertEquals("Email", encontrado.getUser());
     }
 
     @Test
     public void buscarTodosUsuarios() {
         Usuario usuario1 = new Usuario();
-        usuario1.setNome("U1");
+        usuario1.setUser("U1");
         usuario1.setEmail("u1@repo.com");
         usuario1.setSenha("123456");
 
         Usuario usuario2 = new Usuario();
-        usuario2.setNome("U2");
+        usuario2.setUser("U2");
         usuario2.setEmail("u2@repo.com");
         usuario2.setSenha("654321");
 
