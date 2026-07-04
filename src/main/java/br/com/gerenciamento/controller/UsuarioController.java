@@ -18,7 +18,6 @@ import java.security.NoSuchAlgorithmException;
 @Controller
 public class UsuarioController {
 
-
     @Autowired
     private ServiceUsuario serviceUsuario;
 

@@ -44,4 +44,20 @@ public class AlunoServiceTest {
         Assert.assertThrows(ConstraintViolationException.class, () -> {
                 this.serviceAluno.save(aluno);});
     }
+    
+    @Test
+    public void findByNomeContainingIgnoreCase() {
+        Aluno aluno1 = new Aluno();
+        aluno1.setId(2L);
+        aluno1.setNome("Ricardo Matias");
+        aluno1.setTurno(Turno.NOTURNO);
+        aluno1.setCurso(Curso.ADMINISTRACAO);
+        aluno1.setMatricula("654321");
+        aluno1.setStatus(Status.ATIVO);
+        this.serviceAluno.save(aluno1);
+
+        java.util.List<Aluno> resultado = this.serviceAluno.findByNomeContainingIgnoreCase("ricardo");
+        Assert.assertFalse(resultado.isEmpty());
+        Assert.assertEquals("Ricardo Matias", resultado.get(0).getNome());
+    }
 }
