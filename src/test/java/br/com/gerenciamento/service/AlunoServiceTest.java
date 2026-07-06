@@ -70,7 +70,7 @@ public class AlunoServiceTest {
     @Test
     public void deleteById(){
         Aluno aluno = new Aluno();
-        aluno.setNome("Joao");
+        aluno.setNome("Otavio");
         aluno.setTurno(Turno.NOTURNO);
         aluno.setCurso(Curso.ADMINISTRACAO);
         aluno.setStatus(Status.ATIVO);

@@ -1,5 +1,6 @@
 package br.com.gerenciamento.service;
 
+import br.com.gerenciamento.util.Util;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -42,11 +43,19 @@ public class UsuarioServiceTest {
     public void loginComSucesso() throws Exception {
         Usuario user = new Usuario();
         user.setEmail("login@email.com");
+        user.setUser("teste");
         user.setSenha("123");
         serviceUsuario.salvarUsuario(user);
-        Usuario retorno = serviceUsuario.loginUser(user.getEmail(), user.getSenha());
+
+        Usuario retorno = serviceUsuario.loginUser(
+                "teste",
+                Util.md5("123")
+        );
+
         Assert.assertNotNull(retorno);
     }
+
+
 
     @Test
     public void loginInvalido() {
