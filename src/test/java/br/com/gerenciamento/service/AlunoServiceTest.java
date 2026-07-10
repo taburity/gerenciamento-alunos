@@ -5,6 +5,7 @@ import br.com.gerenciamento.enums.Status;
 import br.com.gerenciamento.enums.Turno;
 import br.com.gerenciamento.model.Aluno;
 import jakarta.validation.ConstraintViolationException;
+import java.util.List;
 import org.junit.*;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,5 +44,40 @@ public class AlunoServiceTest {
         aluno.setMatricula("123456");
         Assert.assertThrows(ConstraintViolationException.class, () -> {
                 this.serviceAluno.save(aluno);});
+    }
+
+    @Test
+    public void findByNomeContainingIgnoreCase() {
+        Aluno aluno = new Aluno();
+        aluno.setNome("Luana Siqueira");
+        aluno.setTurno(Turno.MATUTINO);
+        aluno.setCurso(Curso.INFORMATICA);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("654321");
+        this.serviceAluno.save(aluno);
+
+        List<Aluno> resultado = this.serviceAluno.findByNomeContainingIgnoreCase("luana");
+        Assert.assertFalse(resultado.isEmpty());
+        Assert.assertEquals("Luana Siqueira", resultado.get(0).getNome());
+    }
+
+    @Test
+    public void deleteById() {
+        Aluno aluno = new Aluno();
+        aluno.setNome("Aluno Deletar");
+        aluno.setTurno(Turno.NOTURNO);
+        aluno.setCurso(Curso.BIOMEDICINA);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("999999");
+        this.serviceAluno.save(aluno);
+
+        List<Aluno> listaAntes = this.serviceAluno.findAll();
+        Long id = listaAntes.get(listaAntes.size() - 1).getId();
+
+        this.serviceAluno.deleteById(id);
+        
+        Assert.assertThrows(Exception.class, () -> {
+            this.serviceAluno.getById(id);
+        });
     }
 }
