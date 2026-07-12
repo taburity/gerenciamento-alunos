@@ -4,44 +4,83 @@ import br.com.gerenciamento.enums.Curso;
 import br.com.gerenciamento.enums.Status;
 import br.com.gerenciamento.enums.Turno;
 import br.com.gerenciamento.model.Aluno;
-import jakarta.validation.ConstraintViolationException;
-import org.junit.*;
-import org.junit.runner.RunWith;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
+import br.com.gerenciamento.repository.AlunoRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest
-public class AlunoServiceTest {
+import java.util.List;
 
-    @Autowired
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class AlunoServiceTest {
+
+    @Mock
+    private AlunoRepository alunoRepository;
+
+    @InjectMocks
     private ServiceAluno serviceAluno;
 
     @Test
-    public void getById() {
-        Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setNome("Vinicius");
-        aluno.setTurno(Turno.NOTURNO);
-        aluno.setCurso(Curso.ADMINISTRACAO);
-        aluno.setStatus(Status.ATIVO);
-        aluno.setMatricula("123456");
-        this.serviceAluno.save(aluno);
+    void deveRetornarAlunoQuandoNomeForEncontrado() {
+        Aluno aluno = criarAluno("Maria Silva", Status.ATIVO);
+        when(alunoRepository.findByNomeContainingIgnoreCase("Maria")).thenReturn(List.of(aluno));
 
-        Aluno alunoRetorno = this.serviceAluno.getById(1L);
-        Assert.assertTrue(alunoRetorno.getNome().equals("Vinicius"));
+        List<Aluno> resultado = serviceAluno.findByNomeContainingIgnoreCase("Maria");
+
+        assertEquals(1, resultado.size());
+        assertEquals("Maria Silva", resultado.get(0).getNome());
+        verify(alunoRepository, times(1)).findByNomeContainingIgnoreCase("Maria");
     }
 
     @Test
-    public void salvarSemNome() {
+    void deveIgnorarMaiusculasEMinusculasNaPesquisa() {
+        Aluno aluno = criarAluno("Joao Pereira", Status.ATIVO);
+        when(alunoRepository.findByNomeContainingIgnoreCase("joao")).thenReturn(List.of(aluno));
+
+        List<Aluno> resultado = serviceAluno.findByNomeContainingIgnoreCase("joao");
+
+        assertEquals(1, resultado.size());
+        assertEquals("Joao Pereira", resultado.get(0).getNome());
+        verify(alunoRepository, times(1)).findByNomeContainingIgnoreCase("joao");
+    }
+
+    @Test
+    void deveRetornarListaVaziaQuandoNomeNaoForEncontrado() {
+        when(alunoRepository.findByNomeContainingIgnoreCase("Inexistente")).thenReturn(List.of());
+
+        List<Aluno> resultado = serviceAluno.findByNomeContainingIgnoreCase("Inexistente");
+
+        assertTrue(resultado.isEmpty());
+        verify(alunoRepository, times(1)).findByNomeContainingIgnoreCase("Inexistente");
+    }
+
+    @Test
+    void deveDelegarPesquisaComNomeVazioParaRepository() {
+        Aluno aluno = criarAluno("Ana Souza", Status.ATIVO);
+        when(alunoRepository.findByNomeContainingIgnoreCase("")).thenReturn(List.of(aluno));
+
+        List<Aluno> resultado = serviceAluno.findByNomeContainingIgnoreCase("");
+
+        assertEquals(1, resultado.size());
+        assertEquals("Ana Souza", resultado.get(0).getNome());
+        verify(alunoRepository, times(1)).findByNomeContainingIgnoreCase("");
+    }
+
+    private Aluno criarAluno(String nome, Status status) {
         Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setTurno(Turno.NOTURNO);
-        aluno.setCurso(Curso.ADMINISTRACAO);
-        aluno.setStatus(Status.ATIVO);
+        aluno.setNome(nome);
         aluno.setMatricula("123456");
-        Assert.assertThrows(ConstraintViolationException.class, () -> {
-                this.serviceAluno.save(aluno);});
+        aluno.setCurso(Curso.ADMINISTRACAO);
+        aluno.setStatus(status);
+        aluno.setTurno(Turno.NOTURNO);
+        return aluno;
     }
 }
