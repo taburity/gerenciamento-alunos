@@ -28,4 +28,36 @@ public class UsuarioControllerTest {
                 .andExpect(view().name("login/cadastro"));
     }
 
+    @Autowired
+    private br.com.gerenciamento.service.ServiceUsuario serviceUsuario;
+
+    @Test
+    public void loginComCredenciaisValidasRetornaIndex() throws Exception {
+        br.com.gerenciamento.model.Usuario usuario = new br.com.gerenciamento.model.Usuario();
+        usuario.setEmail("teste.controller@email.com");
+        usuario.setUser("testeControllerUser");
+        usuario.setSenha("senhaValida123");
+        this.serviceUsuario.salvarUsuario(usuario);
+
+        this.mockMvc.perform(post("/login")
+                .param("user", "testeControllerUser")
+                .param("senha", "senhaValida123"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("home/index"));
+    }
+
+    @Test
+    public void telaDeLoginRetornaViewLogin() throws Exception {
+        this.mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("login/login"));
+    }
+
+    @Test
+    public void logoutInvalidaSessaoERetornaViewLogin() throws Exception {
+        this.mockMvc.perform(post("/logout"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("login/login"));
+    }
+
 }
