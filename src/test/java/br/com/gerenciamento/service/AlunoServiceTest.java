@@ -10,6 +10,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
+import java.util.List;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
@@ -43,5 +44,18 @@ public class AlunoServiceTest {
         aluno.setMatricula("123456");
         Assert.assertThrows(ConstraintViolationException.class, () -> {
                 this.serviceAluno.save(aluno);});
+    }
+
+    @Test
+    public void findByNomeContainingIgnoreCase(){
+        Aluno aluno = new Aluno();
+        aluno.setNome("joaO Victor");
+        aluno.setTurno(Turno.MATUTINO);
+        aluno.setCurso(Curso.BIOMEDICINA);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("246810");
+        this.serviceAluno.save(aluno);
+        List<Aluno> resultado = this.serviceAluno.findByNomeContainingIgnoreCase("victor");
+        Assert.assertEquals("joaO Victor", resultado.get(0).getNome());
     }
 }
