@@ -17,6 +17,7 @@ import br.com.gerenciamento.enums.Status;
 import br.com.gerenciamento.enums.Turno;
 import br.com.gerenciamento.model.Aluno;
 import br.com.gerenciamento.service.ServiceAluno;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
@@ -30,7 +31,6 @@ public class AlunoControllerTest {
     private ServiceAluno serviceAluno;
 
     @Test
-    
     public void pesquisarAlunoComNomeVazioRetornaListagemCompleta() throws Exception {
 
         Aluno aluno = new Aluno();
@@ -48,5 +48,28 @@ public class AlunoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("Aluno/pesquisa-resultado"))
                 .andExpect(model().attribute("ListaDeAlunos", org.hamcrest.Matchers.hasSize(totalAlunos)));
+    }
+
+    @Test
+    public void telaDeInserirAlunosRetornaFormulario() throws Exception {
+        this.mockMvc.perform(get("/inserirAlunos"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("Aluno/formAluno"))
+                .andExpect(model().attributeExists("aluno"));
+    }
+
+    @Test
+    public void listagemDeAlunosRetornaViewComLista() throws Exception {
+        this.mockMvc.perform(get("/alunos-adicionados"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("Aluno/listAlunos"))
+                .andExpect(model().attributeExists("alunosList"));
+    }
+
+    @Test
+    public void telaDeFiltroAlunosRetornaView() throws Exception {
+        this.mockMvc.perform(get("/filtro-alunos"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("Aluno/filtroAlunos"));
     }
 }
