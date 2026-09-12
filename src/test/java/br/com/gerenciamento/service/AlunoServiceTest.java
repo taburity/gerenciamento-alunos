@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.util.List;
+
 @RunWith(SpringRunner.class)
 @SpringBootTest
 public class AlunoServiceTest {
@@ -43,5 +45,66 @@ public class AlunoServiceTest {
         aluno.setMatricula("123456");
         Assert.assertThrows(ConstraintViolationException.class, () -> {
                 this.serviceAluno.save(aluno);});
+    }
+
+    @Test
+    public void findByNomeContainingIgnoreCase() {
+        Aluno aluno = new Aluno();
+        aluno.setNome("Carlos Eduardo");
+        aluno.setTurno(Turno.MATUTINO);
+        aluno.setCurso(Curso.INFORMATICA);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("654321");
+        this.serviceAluno.save(aluno);
+
+        List<Aluno> alunos = this.serviceAluno.findByNomeContainingIgnoreCase("carlos");
+        Assert.assertFalse(alunos.isEmpty());
+        Assert.assertTrue(alunos.stream().anyMatch(a -> a.getNome().equals("Carlos Eduardo")));
+    }
+
+    @Test
+    public void findByStatusAtivo() {
+        Aluno aluno = new Aluno();
+        aluno.setNome("Lucas Silva");
+        aluno.setTurno(Turno.MATUTINO);
+        aluno.setCurso(Curso.DIREITO);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("112233");
+        this.serviceAluno.save(aluno);
+
+        List<Aluno> alunosAtivos = this.serviceAluno.findByStatusAtivo();
+        Assert.assertFalse(alunosAtivos.isEmpty());
+        Assert.assertTrue(alunosAtivos.stream().allMatch(a -> a.getStatus() == Status.ATIVO));
+    }
+
+    @Test
+    public void findByStatusInativo() {
+        Aluno aluno = new Aluno();
+        aluno.setNome("Mariana Souza");
+        aluno.setTurno(Turno.NOTURNO);
+        aluno.setCurso(Curso.ENFERMAGEM);
+        aluno.setStatus(Status.INATIVO);
+        aluno.setMatricula("445566");
+        this.serviceAluno.save(aluno);
+
+        List<Aluno> alunosInativos = this.serviceAluno.findByStatusInativo();
+        Assert.assertFalse(alunosInativos.isEmpty());
+        Assert.assertTrue(alunosInativos.stream().allMatch(a -> a.getStatus() == Status.INATIVO));
+    }
+
+    @Test
+    public void salvarAlunoSucesso() {
+        Aluno aluno = new Aluno();
+        aluno.setNome("Fernanda Lima");
+        aluno.setTurno(Turno.MATUTINO);
+        aluno.setCurso(Curso.BIOMEDICINA);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("778899");
+        this.serviceAluno.save(aluno);
+
+        List<Aluno> alunos = this.serviceAluno.findByNomeContainingIgnoreCase("Fernanda");
+        Assert.assertFalse(alunos.isEmpty());
+        Assert.assertEquals("Fernanda Lima", alunos.get(0).getNome());
+        Assert.assertEquals("778899", alunos.get(0).getMatricula());
     }
 }
