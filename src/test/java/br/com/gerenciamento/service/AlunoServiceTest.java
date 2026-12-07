@@ -21,7 +21,6 @@ public class AlunoServiceTest {
     @Test
     public void getById() {
         Aluno aluno = new Aluno();
-        aluno.setId(1L);
         aluno.setNome("Vinicius");
         aluno.setTurno(Turno.NOTURNO);
         aluno.setCurso(Curso.ADMINISTRACAO);
@@ -29,14 +28,13 @@ public class AlunoServiceTest {
         aluno.setMatricula("123456");
         this.serviceAluno.save(aluno);
 
-        Aluno alunoRetorno = this.serviceAluno.getById(1L);
+        Aluno alunoRetorno = this.serviceAluno.getById(aluno.getId());
         Assert.assertTrue(alunoRetorno.getNome().equals("Vinicius"));
     }
 
     @Test
     public void salvarSemNome() {
         Aluno aluno = new Aluno();
-        aluno.setId(1L);
         aluno.setTurno(Turno.NOTURNO);
         aluno.setCurso(Curso.ADMINISTRACAO);
         aluno.setStatus(Status.ATIVO);
