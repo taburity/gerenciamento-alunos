@@ -10,9 +10,12 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.annotation.DirtiesContext;
+import java.util.List;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
+@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 public class AlunoServiceTest {
 
     @Autowired
@@ -43,5 +46,79 @@ public class AlunoServiceTest {
         aluno.setMatricula("123456");
         Assert.assertThrows(ConstraintViolationException.class, () -> {
                 this.serviceAluno.save(aluno);});
+    }
+
+    @Test
+    public void salvarSemMatricula(){
+        Aluno aluno = new Aluno();
+        aluno.setNome("Erik Nascimento");
+        aluno.setTurno(Turno.MATUTINO);
+        aluno.setCurso(Curso.INFORMATICA);
+        aluno.setStatus(Status.ATIVO);
+
+        Assert.assertThrows(ConstraintViolationException.class, () -> {
+            this.serviceAluno.save(aluno);
+        });
+    }
+
+    @Test
+    public void listarTodosAlunos(){
+        Aluno aluno1 = new Aluno();
+        aluno1.setNome("Celio Paulino");
+        aluno1.setTurno(Turno.MATUTINO);
+        aluno1.setCurso(Curso.DIREITO);
+        aluno1.setStatus(Status.ATIVO);
+        aluno1.setMatricula("0001");
+        this.serviceAluno.save(aluno1);
+
+        Aluno aluno2 = new Aluno();
+        aluno2.setNome("Solange Mariano");
+        aluno2.setTurno(Turno.NOTURNO);
+        aluno2.setCurso(Curso.ADMINISTRACAO);
+        aluno2.setStatus(Status.INATIVO);
+        aluno2.setMatricula("0002");
+        this.serviceAluno.save(aluno2);
+
+        List<Aluno> alunos = this.serviceAluno.findAll();
+        Assert.assertEquals(2, alunos.size());
+    }
+
+    @Test
+    public void deletarAlunoPorId(){
+        Aluno aluno = new Aluno();
+        aluno.setNome("Evelyn Julia");
+        aluno.setTurno(Turno.NOTURNO);
+        aluno.setCurso(Curso.CONTABILIDADE);
+        aluno.setStatus(Status.ATIVO);
+        aluno.setMatricula("0003");
+        this.serviceAluno.save(aluno);
+
+        this.serviceAluno.deleteById(aluno.getId());
+
+        List<Aluno> alunos = this.serviceAluno.findAll();
+        Assert.assertTrue(alunos.isEmpty());
+    }
+
+    @Test 
+    public void buscarPorNomeIgnorandoMaiusculas(){
+        Aluno aluno1 = new Aluno();
+        aluno1.setNome("Jorge Luis");
+        aluno1.setTurno(Turno.MATUTINO);
+        aluno1.setCurso(Curso.ENFERMAGEM);
+        aluno1.setStatus(Status.ATIVO);
+        aluno1.setMatricula("0004");
+        this.serviceAluno.save(aluno1);
+
+        Aluno aluno2 = new Aluno();
+        aluno2.setNome("Livia Maria");
+        aluno2.setTurno(Turno.NOTURNO);
+        aluno2.setCurso(Curso.BIOMEDICINA);
+        aluno2.setStatus(Status.ATIVO);
+        aluno2.setMatricula("0005");
+        this.serviceAluno.save(aluno2);
+
+        List<Aluno> resultado = this.serviceAluno.findByNomeContainingIgnoreCase("jorge");
+        Assert.assertEquals(1, resultado.size());
+        Assert.assertEquals("Jorge Luis", resultado.get(0).getNome());
     }
 }
