@@ -44,4 +44,51 @@ public class AlunoServiceTest {
         Assert.assertThrows(ConstraintViolationException.class, () -> {
                 this.serviceAluno.save(aluno);});
     }
+	private Aluno criarAlunoTeste(String nome, String matricula, Status status) {
+    Aluno aluno = new Aluno();
+    aluno.setNome(nome);
+    aluno.setMatricula(matricula);
+    aluno.setTurno(Turno.NOTURNO);
+    aluno.setCurso(Curso.ADMINISTRACAO);
+    aluno.setStatus(status);
+    return aluno;
+}
+
+@Test
+public void consultarAlunoPorId() {
+    Aluno aluno = criarAlunoTeste("Maria", "900001", Status.ATIVO);
+    serviceAluno.save(aluno);
+
+    Aluno retorno = serviceAluno.getById(aluno.getId());
+
+    Assert.assertEquals(aluno.getId(), retorno.getId());
+    Assert.assertEquals(aluno.getNome(), retorno.getNome());
+}
+
+@Test
+public void listarAlunosAtivos() {
+    Aluno aluno = criarAlunoTeste("Amanda", "900002", Status.ATIVO);
+    serviceAluno.save(aluno);
+
+    Assert.assertTrue(serviceAluno.findByStatusAtivo()
+        .stream().anyMatch(a -> a.getId().equals(aluno.getId())));
+}
+
+@Test
+public void listarAlunosInativos() {
+    Aluno aluno = criarAlunoTeste("Pedro", "900003", Status.INATIVO);
+    serviceAluno.save(aluno);
+
+    Assert.assertTrue(serviceAluno.findByStatusInativo()
+        .stream().anyMatch(a -> a.getId().equals(aluno.getId())));
+}
+
+@Test
+public void buscarAlunoPorNome() {
+    Aluno aluno = criarAlunoTeste("Gabrielly", "900004", Status.ATIVO);
+    serviceAluno.save(aluno);
+
+    Assert.assertTrue(serviceAluno.findByNomeContainingIgnoreCase("gabrielly")
+        .stream().anyMatch(a -> a.getId().equals(aluno.getId())));
+}
 }
